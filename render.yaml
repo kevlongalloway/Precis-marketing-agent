@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: precis-agent
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PRECIS_API_BASE
+        value: http://localhost:3000/api
+      - key: PRECIS_API_KEY
+        sync: false
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DAILY_CONTENT_TIME
+        value: "0 9 * * *"
+      - key: WEEKLY_STRATEGY_TIME
+        value: "0 10 * * 1"
+      - key: COMMUNITY_CHECK_TIME
+        value: "0 */6 * * *"
+      - key: ENGAGEMENT_REPORT_TIME
+        value: "0 8 * * 1"
